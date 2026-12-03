@@ -92,6 +92,24 @@
   .big-gen { font-family: var(--display); font-size: 54px; color: var(--moss); line-height: 1; }
   .note { font-size: 13px; color: var(--muted); font-family: var(--sans); }
 
+  /* ================= SONNET LAB ================= */
+  .sonnet-lab { grid-template-columns: 1fr 270px; }
+  .stage.tall { min-height: 0; padding: 26px 30px; }
+  .stage.tall .poem { font-size: 19px; line-height: 1.55; }
+  .stage.tall .quatrain { margin-bottom: 10px; }
+  .rl { font-family: var(--mono); font-style: normal; font-size: 11px; color: #8FA197; display: inline-block; width: 18px; }
+  .rl.ok { color: var(--amber-soft); font-weight: 700; }
+  .sonnet-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 22px; }
+  .sonnet-facts div { background: var(--bg); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+  .sonnet-facts b { display: block; font-family: var(--display); font-size: 20px; color: var(--moss); }
+
+  .log { font-family: var(--mono); font-size: 11.5px; color: var(--moss-2); border-top: 1px solid var(--line); padding-top: 12px; }
+  .log b { color: var(--moss); }
+  .log div { padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .log .up { color: var(--amber); font-weight: 700; }
+  .lim-stage .poem { font-size: 23px; }
+  .lim-stage .poem .line.b { padding-left: 34px; }
+
   /* ================= HAIKU PROJECT ================= */
   .explain { display: grid; grid-template-columns: 1fr 1.4fr; gap: 20px; margin-bottom: 20px; }
   .explain .card p { margin: 0 0 12px; }
@@ -132,6 +150,12 @@
   .why { font-size: 14px; color: var(--muted); margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
   .poem-card.dark .why { color: #9FB0A5; border-color: rgba(255,255,255,0.12); }
   .wide { grid-column: span 2; }
+  .stanzas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 32px; }
+  .stanzas .verse { font-size: 17px; }
+  .verse .rep { color: var(--amber); }
+  .verse .bookend { color: var(--amber); font-weight: 600; font-style: italic; }
+  .key { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 0 0 16px; }
+  .key .sw { color: var(--amber); font-weight: 700; }
 
   /* ================= CODE ================= */
   .code-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -170,13 +194,14 @@
 
   @media (max-width: 1100px) {
     .forms, .code-grid { grid-template-columns: 1fr 1fr; }
+    .stanzas { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 960px) {
     .side { position: static; width: auto; padding: 36px 28px; }
     .side .spacer { display: none; }
     .toc { margin-bottom: 24px; }
     main { margin-left: 0; padding: 40px 22px; }
-    .lab, .contact, .graphs, .stats, .explain, .poems, .forms, .code-grid, .awards, .exp-grid { grid-template-columns: 1fr; }
+    .lab, .sonnet-lab, .sonnet-facts, .stanzas, .contact, .graphs, .stats, .explain, .poems, .forms, .code-grid, .awards, .exp-grid { grid-template-columns: 1fr; }
     .wide, .award.feature { grid-column: auto; }
     .lab { padding: 26px; }
   }
@@ -190,13 +215,15 @@
   <p class="role">poet · politics &amp; DCS · Bates ’27</p>
   <p class="bio">I study Politics and Digital &amp; Computational Studies at Bates College. I write and perform spoken word poetry, and this semester I taught a computer to write haiku using evolution.</p>
   <ul class="toc">
-    <li><a href="#lab">The lab <span>00</span></a></li>
-    <li><a href="#haiku">Evolving haiku <span>01</span></a></li>
-    <li><a href="#poetry">Poetry <span>02</span></a></li>
-    <li><a href="#code">Code <span>03</span></a></li>
-    <li><a href="#awards">Awards <span>04</span></a></li>
-    <li><a href="#experience">Experience <span>05</span></a></li>
-    <li><a href="#contact">Contact <span>06</span></a></li>
+    <li><a href="#lab">Haiku lab <span>00</span></a></li>
+    <li><a href="#sonnet">Sonnet lab <span>01</span></a></li>
+    <li><a href="#limerick">Limerick lab <span>02</span></a></li>
+    <li><a href="#haiku">How it works <span>03</span></a></li>
+    <li><a href="#poetry">Poetry <span>04</span></a></li>
+    <li><a href="#code">Code <span>05</span></a></li>
+    <li><a href="#awards">Awards <span>06</span></a></li>
+    <li><a href="#experience">Experience <span>07</span></a></li>
+    <li><a href="#contact">Contact <span>08</span></a></li>
   </ul>
   <div class="spacer"></div>
   <div class="icons">
@@ -211,7 +238,7 @@
   <section class="block" id="lab">
     <div class="lab">
       <div>
-        <p class="label">// 00 · the evolution lab</p>
+        <p class="label">// 00 · the haiku lab</p>
         <h1>Watch a computer <em>evolve</em> a haiku.</h1>
         <p class="intro">Press <b>Evolve</b>. Your browser starts with 60 poems made of random words, then runs a real genetic algorithm: it scores every poem, keeps the best ones, mixes and changes them, and repeats. The small numbers show the syllables in each line. The goal is <b>5, 7, 5</b>.</p>
         <div class="stage"><div class="poem" id="poem"></div></div>
@@ -238,9 +265,71 @@
     </div>
   </section>
 
-  <!-- ================= 01 EVOLVING HAIKU ================= -->
+  <!-- ================= 01 SONNET LAB ================= -->
+  <section class="block" id="sonnet">
+    <div class="lab sonnet-lab">
+      <div>
+        <p class="label">// 01 · the sonnet lab</p>
+        <h1>Now something harder: a <em>sonnet</em>.</h1>
+        <p class="intro">Same genetic algorithm, much bigger poem. A Shakespearean sonnet needs all 14 lines to have the right length <b>and</b> the right lines to rhyme. Press <b>Evolve</b> and watch the rhyme letters (A, B, C…) light up as rhyming pairs lock into place.</p>
+        <div class="sonnet-facts">
+          <div><b>14 lines</b>three groups of four lines, then a final pair</div>
+          <div><b>10 syllables</b>per line, like Shakespeare’s iambic pentameter</div>
+          <div><b>ABAB CDCD EFEF GG</b>lines with the same letter must rhyme</div>
+        </div>
+        <div class="stage tall"><div class="poem" id="s-poem"></div></div>
+        <div class="controls">
+          <button class="primary" id="s-go">▶ Evolve</button>
+          <button id="s-reset">↺ New random sonnets</button>
+        </div>
+      </div>
+      <div class="meters">
+        <div><div class="big-gen" id="s-gen">0</div><div class="note">generation</div></div>
+        <div class="meter"><div class="top"><span>10 syllables</span><span id="sv-syl"></span></div><div class="track"><div class="fill" id="sm-syl"></div></div></div>
+        <div class="meter"><div class="top"><span>rhyme scheme</span><span id="sv-rhyme"></span></div><div class="track"><div class="fill" id="sm-rhyme"></div></div></div>
+        <div class="meter"><div class="top"><span>grammar</span><span id="sv-gram"></span></div><div class="track"><div class="fill" id="sm-gram"></div></div></div>
+        <div class="meter"><div class="top"><span>variety</span><span id="sv-var"></span></div><div class="track"><div class="fill" id="sm-var"></div></div></div>
+        <div class="meter total"><div class="top"><span><b>fitness</b></span><span id="sv-fit"></span></div><div class="track"><div class="fill" id="sm-fit"></div></div></div>
+        <p class="note"><b>Score:</b> 35% line length, 30% rhyme, 20% grammar, 15% no repeats. Rhyme is checked with word “families” (light, night, sight…).</p>
+        <p class="note"><b>Honest limit:</b> it counts syllables but doesn’t check the da-DUM stress pattern of real iambic pentameter, and it doesn’t know what words mean. Grammar is the hardest part for it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 LIMERICK LAB ================= -->
+  <section class="block" id="limerick">
+    <div class="lab sonnet-lab">
+      <div>
+        <p class="label">// 02 · the limerick lab</p>
+        <h1>And for fun: a <em>limerick</em>.</h1>
+        <p class="intro">A limerick is a funny five-line poem. Lines 1, 2 and 5 are long and rhyme with each other (<b>A</b>); lines 3 and 4 are short and rhyme with each other (<b>B</b>). Press <b>Evolve</b> and watch the log: every time the best limerick improves, it gets written down, so you can see it <b>make more sense and rhyme better</b> generation by generation.</p>
+        <div class="sonnet-facts">
+          <div><b>5 lines</b>long, long, short, short, long</div>
+          <div><b>8 · 8 · 5 · 5 · 8</b>syllables per line</div>
+          <div><b>AABBA</b>lines with the same letter rhyme</div>
+        </div>
+        <div class="stage tall lim-stage"><div class="poem" id="l-poem"></div></div>
+        <div class="controls">
+          <button class="primary" id="l-go">▶ Evolve</button>
+          <button id="l-reset">↺ New random limericks</button>
+        </div>
+      </div>
+      <div class="meters">
+        <div><div class="big-gen" id="l-gen">0</div><div class="note">generation</div></div>
+        <div class="meter"><div class="top"><span>line lengths</span><span id="lv-syl"></span></div><div class="track"><div class="fill" id="lm-syl"></div></div></div>
+        <div class="meter"><div class="top"><span>rhyme (AABBA)</span><span id="lv-rhyme"></span></div><div class="track"><div class="fill" id="lm-rhyme"></div></div></div>
+        <div class="meter"><div class="top"><span>makes sense</span><span id="lv-sense"></span></div><div class="track"><div class="fill" id="lm-sense"></div></div></div>
+        <div class="meter"><div class="top"><span>variety</span><span id="lv-var"></span></div><div class="track"><div class="fill" id="lm-var"></div></div></div>
+        <div class="meter total"><div class="top"><span><b>fitness</b></span><span id="lv-fit"></span></div><div class="track"><div class="fill" id="lm-fit"></div></div></div>
+        <div class="log" id="l-log"><b>improvement log</b><div>press Evolve to start</div></div>
+        <p class="note"><b>“Makes sense”</b> means each line reads like a little sentence: <i>who</i> + <i>did</i> + <i>what or where</i>, like “the hungry cat sat on the mat.” A line earns credit for each part, so it can improve one step at a time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 EVOLVING HAIKU ================= -->
   <section class="block" id="haiku">
-    <p class="label">// 01 · featured project · DCS 340 Project III</p>
+    <p class="label">// 03 · featured project · DCS 340 Project III</p>
     <h2>Evolving Haiku</h2>
     <p class="lead">Poetry has always been a big part of my life, so for my final project in Evolutionary Computing I combined the two: a Python program that <b>evolves</b> haiku the way nature evolves living things.</p>
 
@@ -288,7 +377,7 @@
 
   <!-- ================= 02 POETRY ================= -->
   <section class="block" id="poetry">
-    <p class="label">// 02 · poetry</p>
+    <p class="label">// 04 · poetry</p>
     <h2>Poems I’ve written</h2>
     <p class="lead">I write about faith, family, migration and power, and I perform spoken word as an ambassador for The Telling Room in Portland, Maine. A poem’s <b>form</b> is its set of rules: how many lines, what repeats, what rhymes. Here are some forms I love.</p>
 
@@ -309,6 +398,7 @@
         <div class="origin">Italy · 13th century</div>
         <h4>SONNET</h4>
         <p>14 lines with a set rhyme scheme. Somewhere in it comes a <b>turn</b> (the <i>volta</i>), where the poem changes direction. Shakespeare ended his with a rhyming couplet.</p>
+        <div class="mine">try it: <a href="#sonnet">the sonnet lab ↑</a></div>
       </div>
       <div class="form">
         <div class="origin">France · 12th century</div>
@@ -326,9 +416,60 @@
         <p>Free verse has no fixed rhyme or meter. Spoken word is written to be <b>performed out loud</b>, using rhythm, repetition and direct address to the listener.</p>
         <div class="mine">in my work: “Hunger,” “Power,” “Dear Mama”</div>
       </div>
+      <div class="form">
+        <div class="origin">Ireland &amp; England · 18th century</div>
+        <h4>LIMERICK</h4>
+        <p>A funny five-line poem that rhymes <b>AABBA</b>: three long lines and two short, bouncy ones in the middle, often ending with a twist.</p>
+        <div class="mine">try it: <a href="#limerick">the limerick lab ↑</a></div>
+      </div>
+      <div class="form has-mine">
+        <div class="origin">Malaysia · 15th century</div>
+        <h4>PANTOUM</h4>
+        <p>Four-line stanzas that <b>weave</b>: lines 2 and 4 of each stanza come back as lines 1 and 3 of the next. The poem ends where it began, with its first line.</p>
+        <div class="mine">in my work: “Sigil”</div>
+      </div>
+      <div class="form has-mine">
+        <div class="origin">Arabic qasida tradition</div>
+        <h4>MONORHYME</h4>
+        <p>Every line ends on the <b>same rhyme sound</b>. The repetition builds pressure, like a drumbeat that won’t stop.</p>
+        <div class="mine">in my work: “Unbroken” (end · pretend · transcend)</div>
+      </div>
     </div>
 
     <div class="poems">
+      <article class="poem-card wide">
+        <div class="tagline">pantoum · a woven poem</div>
+        <h3>Sigil</h3>
+        <p class="key"><span class="sw">amber</span> = a line that comes back in the next stanza · <span class="sw"><i>bold</i></span> = the first line, which returns to close the poem</p>
+        <div class="stanzas">
+          <p class="verse"><span class="bookend">Careful, the law speaks louder than truth.</span>
+<span class="rep">Witness your existence become a crime,</span>
+Carved your reflection into a threat,
+<span class="rep">No matter how dangerous they claim you may be.</span></p>
+          <p class="verse"><span class="rep">Witness your existence become a crime,</span>
+<span class="rep">Standing convicted by laws unwritten,</span>
+<span class="rep">No matter how dangerous they claim you may be,</span>
+<span class="rep">A ruling upheld by fear, not reason.</span></p>
+          <p class="verse"><span class="rep">Standing convicted by laws unwritten,</span>
+<span class="rep">Checks of truth? Balance, a fantasy?</span>
+<span class="rep">A ruling upheld by fear, not reason,</span>
+<span class="rep">The judgmental judge, sigil of authority.</span></p>
+          <p class="verse"><span class="rep">Checks of truth? Balance, a fantasy?</span>
+<span class="rep">45 orders of executive executions,</span>
+<span class="rep">The judgmental judge, sigil of authority,</span>
+<span class="rep">For the inaugural-addressed hypocrisy.</span></p>
+          <p class="verse"><span class="rep">45 orders of executive executions,</span>
+<span class="rep">Turning silence into confession.</span>
+<span class="rep">For the inaugural-addressed hypocrisy,</span>
+<span class="rep">The gavel falls, “justice” drawn in silence, erased at their discretion.</span></p>
+          <p class="verse"><span class="rep">Turning silence into confession.</span>
+Humanity weighed but never measured,
+<span class="rep">The gavel falls, “justice” drawn in silence, erased at their discretion.</span>
+<span class="bookend">Careful, the law speaks louder than truth.</span></p>
+        </div>
+        <p class="why">Each repeated line returns in a new stanza with a new meaning around it, so the poem feels like a trial that keeps circling the same charges. It opens and closes on the same warning: “Careful, the law speaks louder than truth.”</p>
+      </article>
+
       <article class="poem-card">
         <div class="tagline">ghazal · the radif is “all”</div>
         <h3>Eyes of Tomorrow</h3>
@@ -390,7 +531,7 @@ All because of those in power</p>
 
   <!-- ================= 03 CODE ================= -->
   <section class="block" id="code">
-    <p class="label">// 03 · code</p>
+    <p class="label">// 05 · code</p>
     <h2>Parallel evolutionary algorithms</h2>
     <p class="lead">Three Python notebooks that solve the <b>8-Queens puzzle</b> (place 8 queens on a chessboard so none can attack another) with a genetic algorithm, each split up across computers a different way.</p>
     <div class="code-grid">
@@ -420,7 +561,7 @@ All because of those in power</p>
 
   <!-- ================= 04 AWARDS ================= -->
   <section class="block" id="awards">
-    <p class="label">// 04 · awards &amp; honors</p>
+    <p class="label">// 06 · awards &amp; honors</p>
     <h2>Recognition</h2>
     <div class="awards">
       <article class="award feature">
@@ -452,7 +593,7 @@ All because of those in power</p>
 
   <!-- ================= 05 EXPERIENCE ================= -->
   <section class="block" id="experience">
-    <p class="label">// 05 · experience</p>
+    <p class="label">// 07 · experience</p>
     <h2>Where I’ve been</h2>
     <div class="exp-grid">
       <div class="timeline">
@@ -474,7 +615,7 @@ All because of those in power</p>
   <section class="block" id="contact">
     <div class="contact">
       <div>
-        <p class="label">// 06 · contact</p>
+        <p class="label">// 08 · contact</p>
         <h2 style="margin-bottom:8px;">Write to me.</h2>
         <p>About poetry, code, politics, or anything in between.</p>
         <a class="mail" href="mailto:ahassan@bates.edu?subject=Hello%20from%20your%20site">ahassan@bates.edu</a>
@@ -488,7 +629,7 @@ All because of those in power</p>
 
 <script>
 /* ======================= CHANGE THIS ONE LINE ======================= */
-const GITHUB_USER = "YOUR-USERNAME";   // your GitHub username, e.g. "ahassan"
+const GITHUB_USER = "Ahmednoorr";   // your GitHub username, e.g. "ahassan"
 /* =================================================================== */
 const REPOS = {
   haiku: "haiku-ga",                          // the haiku project repository
@@ -608,6 +749,241 @@ $("go").onclick = run;
 $("reset").onclick = reset;
 $("theme").onchange = reset;
 reset();
+
+/* ============ The sonnet lab: same algorithm, bigger poem ============ */
+// word: [syllables, part of speech, rhyme family or ""]
+const S = {
+  the:[1,"DET",""], a:[1,"DET",""], my:[1,"DET",""], your:[1,"DET",""], each:[1,"DET",""],
+  in:[1,"PREP",""], on:[1,"PREP",""], through:[1,"PREP",""], with:[1,"PREP",""], beneath:[2,"PREP",""], above:[2,"PREP",""], across:[2,"PREP",""],
+  still:[1,"ADV",""], softly:[2,"ADV",""], slowly:[2,"ADV",""], gently:[2,"ADV",""], never:[2,"ADV",""],
+  away:[2,"ADV","ay"], apart:[2,"ADV","art"], along:[2,"ADV","ong"], below:[2,"ADV","ow"],
+  old:[1,"ADJ",""], pale:[1,"ADJ",""], soft:[1,"ADJ",""], sweet:[1,"ADJ",""], dark:[1,"ADJ",""], cold:[1,"ADJ",""], golden:[2,"ADJ",""], quiet:[2,"ADJ",""], silent:[2,"ADJ",""], lonely:[2,"ADJ",""], gentle:[2,"ADJ",""], endless:[2,"ADJ",""],
+  wind:[1,"NOUN",""], sky:[1,"NOUN",""], moon:[1,"NOUN",""], love:[1,"NOUN",""], dream:[1,"NOUN",""], river:[2,"NOUN",""], shadow:[2,"NOUN",""], morning:[2,"NOUN",""], silence:[2,"NOUN",""], summer:[2,"NOUN",""],
+  falls:[1,"VERB",""], waits:[1,"VERB",""], fades:[1,"VERB",""], sleeps:[1,"VERB",""], burns:[1,"VERB",""], sings:[1,"VERB",""], whispers:[2,"VERB",""], wanders:[2,"VERB",""], returns:[2,"VERB",""], remembers:[3,"VERB",""],
+  // rhyming nouns (good line endings)
+  light:[1,"NOUN","ight"], night:[1,"NOUN","ight"], sight:[1,"NOUN","ight"], flight:[1,"NOUN","ight"],
+  day:[1,"NOUN","ay"], ray:[1,"NOUN","ay"], clay:[1,"NOUN","ay"],
+  rain:[1,"NOUN","ain"], pain:[1,"NOUN","ain"], chain:[1,"NOUN","ain"], grain:[1,"NOUN","ain"],
+  snow:[1,"NOUN","ow"], glow:[1,"NOUN","ow"], crow:[1,"NOUN","ow"],
+  sea:[1,"NOUN","ee"], tree:[1,"NOUN","ee"], bee:[1,"NOUN","ee"],
+  heart:[1,"NOUN","art"], art:[1,"NOUN","art"], part:[1,"NOUN","art"],
+  song:[1,"NOUN","ong"], throng:[1,"NOUN","ong"],
+  fire:[1,"NOUN","ire"], desire:[2,"NOUN","ire"], spire:[1,"NOUN","ire"],
+  time:[1,"NOUN","ime"], rhyme:[1,"NOUN","ime"], chime:[1,"NOUN","ime"],
+};
+const SW = Object.keys(S);
+const RHYME_PAIRS = [[0,2],[1,3],[4,6],[5,7],[8,10],[9,11],[12,13]];  // ABAB CDCD EFEF GG
+const LETTERS = "ABABCDCDEFEFGG";
+const GOODP = new Set(["DET>ADJ","DET>NOUN","ADJ>NOUN","NOUN>VERB","NOUN>PREP","VERB>PREP","VERB>ADV","ADV>VERB","ADV>PREP","PREP>DET","PREP>ADJ","PREP>NOUN"]);
+const ST = new Set(["DET","ADJ","NOUN","PREP","ADV"]), EN = new Set(["NOUN","VERB","ADV"]);
+const r = n => Math.floor(Math.random() * n), pk = a => a[r(a.length)];
+const sylS = line => line.reduce((s, w) => s + S[w][0], 0);
+const lastW = line => line[line.length - 1];
+function randomSonnet() { return Array.from({length: 14}, () => Array.from({length: 4 + r(5)}, () => pk(SW))); }
+function sScores(p) {
+  const err = p.reduce((e, l) => e + Math.abs(sylS(l) - 10), 0);
+  const s = Math.max(0, 1 - err / 40);
+  let rh = 0;
+  for (const [i, j] of RHYME_PAIRS) {
+    const a = lastW(p[i]), b = lastW(p[j]);
+    if (S[a][2] && S[a][2] === S[b][2] && a !== b) rh++;
+  }
+  const rhyme = rh / RHYME_PAIRS.length;
+  let pass = 0, tot = 0;
+  for (const l of p) {
+    pass += ST.has(S[l[0]][1]) + EN.has(S[lastW(l)][1]); tot += 2;
+    for (let i = 0; i < l.length - 1; i++) { pass += GOODP.has(S[l[i]][1] + ">" + S[l[i+1]][1]); tot++; }
+  }
+  const g = pass / tot;
+  const cw = p.flat().filter(w => !["DET","PREP"].includes(S[w][1]));
+  const v = cw.length ? new Set(cw).size / cw.length : 0;
+  return { s, rhyme, g, v, fit: 0.35*s + 0.3*rhyme + 0.2*g + 0.15*v };
+}
+function sCross(a, b) { return a.map((l, i) => [...(Math.random() < 0.5 ? l : b[i])]); }
+function sMut(p) {
+  for (const l of p) if (Math.random() < 0.15) {
+    const x = Math.random();
+    if (x < 0.34) l[r(l.length)] = pk(SW);
+    else if (x < 0.67 && l.length < 10) l.splice(r(l.length + 1), 0, pk(SW));
+    else if (l.length > 2) l.splice(r(l.length), 1);
+  }
+  return p;
+}
+function sStep(pop) {
+  const f = pop.map(p => sScores(p).fit);
+  const o = [...pop.keys()].sort((i, j) => f[j] - f[i]);
+  const nx = [pop[o[0]], pop[o[1]]];
+  const t = () => { let b = r(pop.length); for (let k = 0; k < 2; k++) { const c = r(pop.length); if (f[c] > f[b]) b = c; } return pop[b]; };
+  while (nx.length < pop.length) nx.push(sMut(sCross(t(), t())));
+  return nx;
+}
+
+let sPop, sGen, sTimer = null;
+function sDraw() {
+  const best = sPop.reduce((b, p) => sScores(p).fit > sScores(b).fit ? p : b);
+  const sc = sScores(best);
+  const ok = new Set();
+  for (const [i, j] of RHYME_PAIRS) {
+    const a = lastW(best[i]), b = lastW(best[j]);
+    if (S[a][2] && S[a][2] === S[b][2] && a !== b) { ok.add(i); ok.add(j); }
+  }
+  let out = "";
+  best.forEach((l, i) => {
+    if (i % 4 === 0) out += i ? '</div><div class="quatrain">' : '<div class="quatrain">';
+    const n = sylS(l);
+    out += `<div class="line"><span><span class="rl ${ok.has(i) ? "ok" : ""}">${LETTERS[i]}</span>${l.join(" ")}</span><span class="syl ${n === 10 ? "ok" : ""}">${n}/10</span></div>`;
+  });
+  $("s-poem").innerHTML = out + "</div>";
+  $("s-gen").textContent = sGen;
+  for (const [k, id] of [["s","syl"],["rhyme","rhyme"],["g","gram"],["v","var"],["fit","fit"]]) {
+    $("sm-" + id).style.width = (sc[k] * 100) + "%";
+    $("sv-" + id).textContent = sc[k].toFixed(2);
+  }
+  return sc.fit;
+}
+function sStop() { clearInterval(sTimer); sTimer = null; $("s-go").textContent = "▶ Evolve"; }
+function sReset() { sStop(); sPop = Array.from({length: 80}, randomSonnet); sGen = 0; sDraw(); }
+$("s-go").onclick = () => {
+  if (sTimer) return sStop();
+  $("s-go").textContent = "❚❚ Pause";
+  sTimer = setInterval(() => {
+    for (let k = 0; k < 3; k++) { sPop = sStep(sPop); sGen++; }   // 3 generations per frame
+    if (sDraw() >= 0.995 || sGen >= 1500) sStop();
+  }, 40);
+};
+$("s-reset").onclick = sReset;
+sReset();
+
+/* ============ The limerick lab: rhyme + "makes sense" ============ */
+// word: [syllables, part of speech, rhyme family or ""]
+const L = {
+  a:[1,"DET",""], the:[1,"DET",""], his:[1,"DET",""], her:[1,"DET",""], one:[1,"DET",""],
+  he:[1,"PRON",""], she:[1,"PRON",""], they:[1,"PRON",""], was:[1,"VERB",""],
+  and:[1,"CONJ",""], but:[1,"CONJ",""], so:[1,"CONJ",""],
+  in:[1,"PREP",""], on:[1,"PREP",""], with:[1,"PREP",""], from:[1,"PREP",""], near:[1,"PREP",""], under:[2,"PREP",""],
+  once:[1,"ADV",""], then:[1,"ADV",""], loudly:[2,"ADV",""], quickly:[2,"ADV",""], away:[2,"ADV","ay"], instead:[2,"ADV","ed"],
+  old:[1,"ADJ",""], young:[1,"ADJ",""], big:[1,"ADJ",""], small:[1,"ADJ",""], fat:[1,"ADJ","at"], silly:[2,"ADJ",""], funny:[2,"ADJ",""], little:[2,"ADJ",""], happy:[2,"ADJ",""], hungry:[2,"ADJ",""], purple:[2,"ADJ",""],
+  man:[1,"NOUN","an"], pan:[1,"NOUN","an"], van:[1,"NOUN","an"], fan:[1,"NOUN","an"],
+  cat:[1,"NOUN","at"], hat:[1,"NOUN","at"], rat:[1,"NOUN","at"], mat:[1,"NOUN","at"], bat:[1,"NOUN","at"],
+  dog:[1,"NOUN","og"], frog:[1,"NOUN","og"], log:[1,"NOUN","og"], fog:[1,"NOUN","og"],
+  bed:[1,"NOUN","ed"], head:[1,"NOUN","ed"], bread:[1,"NOUN","ed"], shed:[1,"NOUN","ed"],
+  king:[1,"NOUN","ing"], ring:[1,"NOUN","ing"], string:[1,"NOUN","ing"], swing:[1,"NOUN","ing"],
+  tea:[1,"NOUN","ee"], sea:[1,"NOUN","ee"], tree:[1,"NOUN","ee"], bee:[1,"NOUN","ee"], knee:[1,"NOUN","ee"],
+  day:[1,"NOUN","ay"], hay:[1,"NOUN","ay"], tray:[1,"NOUN","ay"],
+  goat:[1,"NOUN","oat"], boat:[1,"NOUN","oat"], coat:[1,"NOUN","oat"],
+  girl:[1,"NOUN",""], cook:[1,"NOUN",""], teacher:[2,"NOUN",""], pickle:[2,"NOUN",""], monkey:[2,"NOUN",""],
+  sat:[1,"VERB","at"], ran:[1,"VERB","an"], fled:[1,"VERB","ed"], fed:[1,"VERB","ed"], said:[1,"VERB","ed"], wrote:[1,"VERB","oat"], sang:[1,"VERB",""], ate:[1,"VERB",""], fell:[1,"VERB",""], danced:[1,"VERB",""], laughed:[1,"VERB",""], sneezed:[1,"VERB",""], wanted:[2,"VERB",""], tumbled:[2,"VERB",""], wiggled:[2,"VERB",""],
+};
+const LW = Object.keys(L);
+const BY_POS = {}; for (const w of LW) (BY_POS[L[w][1]] ||= []).push(w);
+const L_TARGET = [8, 8, 5, 5, 8];
+const L_PAIRS = [[0,1],[1,4],[0,4],[2,3]];      // A A B B A
+const L_LETTERS = "AABBA";
+const L_GOOD = new Set(["DET>ADJ","DET>NOUN","ADJ>NOUN","ADJ>ADJ","NOUN>VERB","NOUN>PREP","NOUN>CONJ","PRON>VERB","VERB>PREP","VERB>DET","VERB>ADV","VERB>CONJ","ADV>VERB","ADV>PREP","ADV>CONJ","PREP>DET","PREP>ADJ","PREP>NOUN","CONJ>DET","CONJ>PRON","CONJ>VERB","CONJ>ADV","CONJ>NOUN"]);
+const L_START = new Set(["DET","PRON","CONJ","PREP","ADV","ADJ"]), L_END = new Set(["NOUN","VERB","ADV"]);
+const rr = n => Math.floor(Math.random() * n), pp = a => a[rr(a.length)];
+const lSyl = l => l.reduce((s, w) => s + L[w][0], 0);
+const lLast = l => l[l.length - 1];
+function randomLimerick() { return L_TARGET.map(t => Array.from({length: Math.max(2, Math.round(t / 1.3) - 1 + rr(3))}, () => pp(LW))); }
+// A line "makes sense" if it reads like a little sentence: WHO + DID + (WHAT / WHERE).
+//   e.g. "the hungry old cat sat on the mat"  =  [the hungry old cat] [sat] [on the mat]
+// We read the line left to right and give credit for each part that works, so a line can get
+// better one step at a time:  who (0.35)  +  did (0.3)  +  the rest of the line reads correctly (0.35).
+function lineSense(l) {
+  const t = l.map(w => L[w][1]);
+  let i = 0, score = 0;
+  const nounPhrase = () => {                 // "the (big) (silly) cat"  or  "she"
+    if (t[i] === "PRON") { i++; return true; }
+    if (t[i] !== "DET") return false;
+    if (l[i] === "a" && l[i+1] && /^[aeiou]/.test(l[i+1])) return false;     // "a old" -> wrong
+    let j = i + 1; while (t[j] === "ADJ" && j - i <= 2) j++;
+    if (t[j] !== "NOUN") return false;
+    i = j + 1; return true;
+  };
+  if (t[i] === "CONJ" || t[i] === "ADV") i++;              // "and …", "then …"
+  if (!nounPhrase()) return 0.1 * (i > 0);                  // no WHO
+  score += 0.35;
+  if (t[i] === "ADV") i++;                                  // "once"
+  if (t[i] !== "VERB") return score;                        // no DID
+  i++; score += 0.3;
+  const restStart = i, restLen = l.length - i;
+  if (restLen === 0) return 1;
+  if (t[i] === "DET") nounPhrase();                         // what: "ate the bread"
+  if (t[i] === "PREP") { i++; if (!nounPhrase()) i = Math.min(i, l.length); }   // where: "on the mat"
+  else if (t[i] === "ADV") i++;                             // how: "quickly"
+  return i === l.length ? 1 : score + 0.35 * (i - restStart) / restLen * 0.5;
+}
+function lScores(p) {
+  const err = p.reduce((e, l, i) => e + Math.abs(lSyl(l) - L_TARGET[i]), 0);
+  const s = Math.max(0, 1 - err / 20);
+  let rh = 0;
+  for (const [i, j] of L_PAIRS) { const a = lLast(p[i]), b = lLast(p[j]); if (L[a][2] && L[a][2] === L[b][2] && a !== b) rh++; }
+  if (L[lLast(p[2])][2] && L[lLast(p[2])][2] === L[lLast(p[0])][2]) rh = Math.max(0, rh - 1);   // B must sound different from A
+  const rhyme = rh / L_PAIRS.length;
+  const sense = p.reduce((t, l) => t + lineSense(l), 0) / p.length;
+  const cw = p.flat().filter(w => !["DET","PREP","CONJ","PRON"].includes(L[w][1]) && w !== "was");
+  const v = cw.length ? new Set(cw).size / cw.length : 0;
+  return { s, rhyme, sense, v, fit: 0.3*s + 0.3*rhyme + 0.3*sense + 0.1*v };
+}
+function lCross(a, b) { return a.map((l, i) => [...(Math.random() < 0.5 ? l : b[i])]); }
+function lMut(p) {
+  for (const l of p) if (Math.random() < 0.35) {
+    const x = Math.random(), i = rr(l.length);
+    if (x < 0.45) l[i] = pp(BY_POS[L[l[i]][1]]);                 // swap for a word of the same kind: keeps grammar
+    else if (x < 0.65) l[i] = pp(LW);                             // any random word
+    else if (x < 0.83 && l.length < 9) l.splice(rr(l.length + 1), 0, pp(LW));
+    else if (l.length > 2) l.splice(i, 1);
+  }
+  return p;
+}
+function lStep(pop) {
+  const f = pop.map(p => lScores(p).fit);
+  const o = [...pop.keys()].sort((i, j) => f[j] - f[i]);
+  const nx = [pop[o[0]], pop[o[1]]];
+  const t = () => { let b = rr(pop.length); for (let k = 0; k < 2; k++) { const c = rr(pop.length); if (f[c] > f[b]) b = c; } return pop[b]; };
+  while (nx.length < pop.length) nx.push(lMut(lCross(t(), t())));
+  return nx;
+}
+
+let lPop, lGen, lTimer = null, lBest = 0, lLog = [];
+function lDraw() {
+  const best = lPop.reduce((b, p) => lScores(p).fit > lScores(b).fit ? p : b);
+  const sc = lScores(best);
+  const ok = new Set();
+  for (const [i, j] of L_PAIRS) { const a = lLast(best[i]), b = lLast(best[j]); if (L[a][2] && L[a][2] === L[b][2] && a !== b) { ok.add(i); ok.add(j); } }
+  $("l-poem").innerHTML = best.map((l, i) => {
+    const n = lSyl(l);
+    return `<div class="line ${i === 2 || i === 3 ? "b" : ""}"><span><span class="rl ${ok.has(i) ? "ok" : ""}">${L_LETTERS[i]}</span>${l.join(" ")}</span><span class="syl ${n === L_TARGET[i] ? "ok" : ""}">${n}/${L_TARGET[i]}</span></div>`;
+  }).join("");
+  $("l-gen").textContent = lGen;
+  for (const [k, id] of [["s","syl"],["rhyme","rhyme"],["sense","sense"],["v","var"],["fit","fit"]]) {
+    $("lm-" + id).style.width = (sc[k] * 100) + "%";
+    $("lv-" + id).textContent = sc[k].toFixed(2);
+  }
+  if (sc.fit > lBest + 0.004) {                           // record every real improvement
+    lBest = sc.fit;
+    lLog.unshift(`gen ${lGen}: <span class="up">fitness ${sc.fit.toFixed(2)}</span> · rhyme ${sc.rhyme.toFixed(2)} · sense ${sc.sense.toFixed(2)}`);
+    lLog = lLog.slice(0, 6);
+    $("l-log").innerHTML = "<b>improvement log</b>" + lLog.map(x => `<div>${x}</div>`).join("");
+  }
+  return sc.fit;
+}
+function lStop() { clearInterval(lTimer); lTimer = null; $("l-go").textContent = "▶ Evolve"; }
+function lReset() {
+  lStop(); lPop = Array.from({length: 80}, randomLimerick); lGen = 0; lBest = 0; lLog = [];
+  $("l-log").innerHTML = "<b>improvement log</b><div>press Evolve to start</div>";
+  lDraw();
+}
+$("l-go").onclick = () => {
+  if (lTimer) return lStop();
+  $("l-go").textContent = "❚❚ Pause";
+  lTimer = setInterval(() => {
+    for (let k = 0; k < 2; k++) { lPop = lStep(lPop); lGen++; }
+    if (lDraw() >= 0.995 || lGen >= 1200) lStop();
+  }, 60);
+};
+$("l-reset").onclick = lReset;
+lReset();
 
 /* highlight the side-panel link for the section on screen */
 const links = [...document.querySelectorAll(".toc a")];
