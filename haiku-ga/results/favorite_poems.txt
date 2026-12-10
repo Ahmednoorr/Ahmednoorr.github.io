@@ -1,0 +1,110 @@
+########## Migration: Never ##########
+
+[winter]  fitness 0.97
+winter among hearth
+every golden sleet breathes
+scarf crackles on reed
+
+[spring]  fitness 0.98
+ancient robin sprouts
+blooming green budding blossom
+beneath seedling bows
+
+[summer]  fitness 0.98
+empty tired tide
+sunny bright hidden summer
+salty lightning bakes
+
+[autumn]  fitness 0.98
+rusty cider spills
+almost under scarecrow fades
+this apple withers
+
+########## Migration: Every 50 ##########
+
+[winter]  fitness 0.97
+silver narrow hearth
+every golden sleet breathes
+scarf glistens on snow
+
+[spring]  fitness 1.00
+under rainbow sprouts
+blooming green dewy blossom
+fresh seedling near nest
+
+[summer]  fitness 0.99
+burning tired shore
+through sunny salty summer
+over lightning bakes
+
+[autumn]  fitness 1.00
+rusty cider swirls
+migration near bonfire
+red apple withers
+
+########## Migration: Every 20 ##########
+
+[winter]  fitness 0.98
+across bitter hearth
+every silver winter
+scarf trembles on reed
+
+[spring]  fitness 0.97
+beside narrow egg
+green budding dewy lilac
+well returns on lamb
+
+[summer]  fitness 0.97
+among tired noon
+sunny deep salty teacup
+lazy rooftop swims
+
+[autumn]  fitness 0.98
+rusty old cider
+under haystack falls alone
+this apple withers
+
+########## Migration: Every 5 ##########
+
+[winter]  fitness 0.98
+frozen narrow hearth
+hailstone beside frostbite howls
+scarf hardens on reed
+
+[spring]  fitness 0.99
+petal above egg
+every golden blossom
+cherry awakens
+
+[summer]  fitness 1.00
+slowly above beach
+every sunny summer
+across festival
+
+[autumn]  fitness 0.99
+sweater above oak
+crisp hidden hollow maple
+this orchard withers
+
+########## Migration: Every gen ##########
+
+[winter]  fitness 0.98
+snowflake into song
+owl under icy sled sways
+cold mitten shivers
+
+[spring]  fitness 0.99
+blossom into egg
+no budding sudden bud drips
+bloom opens again
+
+[summer]  fitness 0.97
+in garden in sand
+hot sunny lazy cider
+bright honey buzzes
+
+[autumn]  fitness 0.97
+apple into song
+ancient hollow wild hayride
+this cider withers
+

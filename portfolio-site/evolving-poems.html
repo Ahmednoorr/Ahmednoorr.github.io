@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evolving Poems · Ahmednoor Hassan</title>
+<meta name="claude:search" content="Interactive genetic algorithm labs that evolve haiku, sonnets, limericks and new poems from a poet's own phrases, with live score meters and an improvement log. Tabs also explain how it works and score the poet's own poems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Ahmednoor Hassan<span>.</span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html" class="active">Projects</a><a href="poetry.html">Poetry</a><button class="theme-btn" type="button" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></nav>
+  </div>
+</header>
+
+<main>
+<section class="page-head"><div class="wrap">
+  <p class="label">DCS 340 · Project III</p>
+  <h1>Evolving <em>Poems</em></h1>
+  <p>Nobody tells the computer how to write a poem. It only gets a score, and evolution pushes the score up. Try the four labs, read how they work, or watch the program test my own poems.</p>
+</div></section>
+<nav class="tabs" role="tablist" aria-label="Project sections"><div class="wrap"><a class="tab" href="#haiku" data-panel="haiku" role="tab" aria-selected="false">Haiku lab</a><a class="tab" href="#sonnet" data-panel="sonnet" role="tab" aria-selected="false">Sonnet lab</a><a class="tab" href="#limerick" data-panel="limerick" role="tab" aria-selected="false">Limerick lab</a><a class="tab" href="#random" data-panel="random" role="tab" aria-selected="false">Random poem</a><a class="tab" href="#how" data-panel="how" role="tab" aria-selected="false">How it works</a><a class="tab" href="#scorecard" data-panel="scorecard" role="tab" aria-selected="false">My poems, tested</a></div></nav>
+
+<section class="panel block" id="panel-haiku" role="tabpanel"><div class="wrap">
+    <div class="lab sonnet-lab">
+      <div>
+        <p class="label">// 00 · the haiku lab</p>
+        <h1>Watch a computer <em>evolve</em> a haiku.</h1>
+        <p class="intro">Press <b>Evolve</b>. Your browser starts with 60 poems made of random words, then runs a real genetic algorithm: it scores every poem, keeps the best ones, mixes and changes them, and repeats. The small numbers show the syllables in each line. The goal is <b>5, 7, 5</b>. Pick a season to change the theme.</p>
+        <div class="sonnet-facts"><div><b>3 lines</b>short, long, short</div><div><b>5 · 7 · 5</b>syllables per line</div><div><b>322 words</b>general words + each season’s own words</div></div>
+        <div class="stage tall"><div class="poem" id="h-poem"></div></div>
+        <div class="controls">
+          <button class="primary" id="h-go">▶ Evolve</button>
+          <button id="h-reset">↺ New random poems</button>
+          <select id="h-theme" aria-label="Theme"><option value="winter">theme: winter</option><option value="spring">theme: spring</option><option value="summer">theme: summer</option><option value="autumn">theme: autumn</option></select>
+        </div>
+      </div>
+      <div class="meters">
+        <div><div class="big-gen" id="h-gen">0</div><div class="note">generation</div></div>
+        <div class="meter"><div class="top"><span>5-7-5 syllables</span><span id="h-v-syllables"></span></div><div class="track"><div class="fill" id="h-m-syllables"></div></div></div><div class="meter"><div class="top"><span>grammar</span><span id="h-v-grammar"></span></div><div class="track"><div class="fill" id="h-m-grammar"></div></div></div><div class="meter"><div class="top"><span>season</span><span id="h-v-theme"></span></div><div class="track"><div class="fill" id="h-m-theme"></div></div></div><div class="meter"><div class="top"><span>variety</span><span id="h-v-variety"></span></div><div class="track"><div class="fill" id="h-m-variety"></div></div></div>
+        <div class="meter total"><div class="top"><span><b>fitness</b></span><span id="h-v-fit"></span></div><div class="track"><div class="fill" id="h-m-fit"></div></div></div>
+        <div class="log" id="h-log"></div>
+        <p class="note"><b>Score:</b> 40% syllables · 30% grammar (do neighboring words fit, like “cold snow”?) · 15% season words · 15% no repeats. The same fitness as my Python project.</p>
+      </div>
+    </div>
+</div></section>
+<section class="panel block" id="panel-sonnet" role="tabpanel"><div class="wrap">
+    <div class="lab sonnet-lab">
+      <div>
+        <p class="label">// 01 · the sonnet lab</p>
+        <h1>Something harder: a <em>sonnet</em>.</h1>
+        <p class="intro">Same engine, much bigger poem. A Shakespearean sonnet needs all 14 lines at the right length <b>and</b> the right lines rhyming, and each line should read like a sentence. Watch the rhyme letters (A, B, C…) light up as rhyming pairs lock in. Pick one of the four classic sonnet subjects.</p>
+        <div class="sonnet-facts"><div><b>14 lines</b>three groups of four, then a final pair</div><div><b>10 syllables</b>per line, like iambic pentameter</div><div><b>ABAB CDCD EFEF GG</b>same letter = must rhyme</div></div>
+        <div class="stage tall"><div class="poem" id="s-poem"></div></div>
+        <div class="controls">
+          <button class="primary" id="s-go">▶ Evolve</button>
+          <button id="s-reset">↺ New random poems</button>
+          <select id="s-theme" aria-label="Theme"><option value="love">theme: love</option><option value="time">theme: time</option><option value="sea">theme: sea</option><option value="night">theme: night</option></select>
+        </div>
+      </div>
+      <div class="meters">
+        <div><div class="big-gen" id="s-gen">0</div><div class="note">generation</div></div>
+        <div class="meter"><div class="top"><span>10 syllables</span><span id="s-v-syllables"></span></div><div class="track"><div class="fill" id="s-m-syllables"></div></div></div><div class="meter"><div class="top"><span>rhyme scheme</span><span id="s-v-rhyme"></span></div><div class="track"><div class="fill" id="s-m-rhyme"></div></div></div><div class="meter"><div class="top"><span>makes sense</span><span id="s-v-sense"></span></div><div class="track"><div class="fill" id="s-m-sense"></div></div></div><div class="meter"><div class="top"><span>theme</span><span id="s-v-theme"></span></div><div class="track"><div class="fill" id="s-m-theme"></div></div></div><div class="meter"><div class="top"><span>variety</span><span id="s-v-variety"></span></div><div class="track"><div class="fill" id="s-m-variety"></div></div></div>
+        <div class="meter total"><div class="top"><span><b>fitness</b></span><span id="s-v-fit"></span></div><div class="track"><div class="fill" id="s-m-fit"></div></div></div>
+        <div class="log" id="s-log"></div>
+        <p class="note"><b>Score:</b> 25% line length · 25% rhyme · 30% makes sense · 10% theme · 10% variety. <b>Honest limit:</b> it counts syllables but doesn’t check the da-DUM stress of real iambic pentameter.</p>
+      </div>
+    </div>
+</div></section>
+<section class="panel block" id="panel-limerick" role="tabpanel"><div class="wrap">
+    <div class="lab sonnet-lab">
+      <div>
+        <p class="label">// 02 · the limerick lab</p>
+        <h1>And for fun: a <em>limerick</em>.</h1>
+        <p class="intro">A limerick is a funny five-line poem. Lines 1, 2 and 5 are long and rhyme (<b>A</b>); lines 3 and 4 are short and rhyme (<b>B</b>). Watch the improvement log: every time the best limerick gets better it’s written down, so you can see it <b>make more sense and rhyme better</b> generation by generation.</p>
+        <div class="sonnet-facts"><div><b>5 lines</b>long, long, short, short, long</div><div><b>8 · 8 · 5 · 5 · 8</b>syllables per line</div><div><b>AABBA</b>same letter = must rhyme</div></div>
+        <div class="stage tall"><div class="poem" id="l-poem"></div></div>
+        <div class="controls">
+          <button class="primary" id="l-go">▶ Evolve</button>
+          <button id="l-reset">↺ New random poems</button>
+          <select id="l-theme" aria-label="Theme"><option value="animals">theme: animals</option><option value="food">theme: food</option><option value="school">theme: school</option><option value="travel">theme: travel</option></select>
+        </div>
+      </div>
+      <div class="meters">
+        <div><div class="big-gen" id="l-gen">0</div><div class="note">generation</div></div>
+        <div class="meter"><div class="top"><span>line lengths</span><span id="l-v-syllables"></span></div><div class="track"><div class="fill" id="l-m-syllables"></div></div></div><div class="meter"><div class="top"><span>rhyme (AABBA)</span><span id="l-v-rhyme"></span></div><div class="track"><div class="fill" id="l-m-rhyme"></div></div></div><div class="meter"><div class="top"><span>makes sense</span><span id="l-v-sense"></span></div><div class="track"><div class="fill" id="l-m-sense"></div></div></div><div class="meter"><div class="top"><span>theme</span><span id="l-v-theme"></span></div><div class="track"><div class="fill" id="l-m-theme"></div></div></div><div class="meter"><div class="top"><span>variety</span><span id="l-v-variety"></span></div><div class="track"><div class="fill" id="l-m-variety"></div></div></div>
+        <div class="meter total"><div class="top"><span><b>fitness</b></span><span id="l-v-fit"></span></div><div class="track"><div class="fill" id="l-m-fit"></div></div></div>
+        <div class="log" id="l-log"></div>
+        <p class="note"><b>“Makes sense”</b> = each line reads like a little sentence: <i>who</i> + <i>did</i> + <i>what or where</i>, as in “the hungry cat sat on the mat.” A line earns credit for each part, so it can improve one step at a time.</p>
+      </div>
+    </div>
+</div></section>
+<section class="panel block" id="panel-random" role="tabpanel"><div class="wrap">
+    <div class="lab sonnet-lab">
+      <div>
+        <p class="label">// 03 · the random lab</p>
+        <h1>A <em>random random</em> poem, made from my poems.</h1>
+        <p class="intro">This one doesn’t use a word list. Its building blocks are <b>phrases cut from my own eight poems</b> (“the gavel falls,” “sold me lies,” “in constant fear”). Every time you press <b>New random poem</b> it picks a length from 3 to 6 lines and a rhyme pattern, then evolves a brand-new poem. It’s rewarded for <b>fresh rhymes</b>, not everyday ones like <i>me / see</i>.</p>
+        <div class="sonnet-facts"><div><b>3 – 6 lines</b>chosen at random each time</div><div><b>fresh rhymes</b>rhymes between everyday words earn less credit</div><div><b>my phrases</b>2–4 word pieces of my poems, recombined</div></div>
+        <div class="stage tall"><div class="poem" id="r-poem"></div><div class="lab-sources" id="r-sources"></div></div>
+        <div class="controls">
+          <button class="primary" id="r-go">▶ Evolve</button>
+          <button id="r-reset">↺ New random poem</button>
+          
+        </div>
+      </div>
+      <div class="meters">
+        <div><div class="big-gen" id="r-gen">0</div><div class="note">generation</div></div>
+        <div class="meter"><div class="top"><span>fresh rhymes</span><span id="r-v-rhyme"></span></div><div class="track"><div class="fill" id="r-m-rhyme"></div></div></div><div class="meter"><div class="top"><span>flows like my lines</span><span id="r-v-flow"></span></div><div class="track"><div class="fill" id="r-m-flow"></div></div></div><div class="meter"><div class="top"><span>line length</span><span id="r-v-length"></span></div><div class="track"><div class="fill" id="r-m-length"></div></div></div><div class="meter"><div class="top"><span>new, not copied</span><span id="r-v-novelty"></span></div><div class="track"><div class="fill" id="r-m-novelty"></div></div></div>
+        <div class="meter total"><div class="top"><span><b>fitness</b></span><span id="r-v-fit"></span></div><div class="track"><div class="fill" id="r-m-fit"></div></div></div>
+        <div class="log" id="r-log"></div>
+        <p class="note"><b>Score:</b> 40% rhyme (perfect = 1, near rhyme = 0.7; two everyday words = only 40% credit; rich rhymes like <i>compliance / defiance</i> get a bonus) · 35% flow (does each join between phrases happen somewhere in my poems?) · 10% line length · 15% new, not copied. A “·” line doesn’t need to rhyme.</p>
+      </div>
+    </div>
+</div></section>
+<section class="panel block" id="panel-how" role="tabpanel"><div class="wrap">
+    <h2>Evolving poems</h2>
+    <p class="lead">Poetry has always been a big part of my life, so for my final project in Evolutionary Computing I combined the two: programs that <b>evolve</b> poems the way nature evolves living things. Nobody tells the computer how to write a poem. It only gets a <b>score</b>, and evolution pushes the score up.</p>
+
+    <div class="explain">
+      <div class="card">
+        <h3>What is a haiku?</h3>
+        <p>A haiku is a short Japanese poem of <b>three lines</b>. In English we count syllables: <b>5</b> in the first line, <b>7</b> in the second, <b>5</b> in the third.</p>
+        <p>Traditional haiku also include a <b>kigo</b>, a word that hints at the season. That’s why my haiku program has four themes, one for each season.</p>
+        <div class="example">under rainbow sprouts <span>5</span><br>blooming green dewy blossom <span>7</span><br>fresh seedling near nest <span>5</span></div>
+        <p class="note">Written by my Python program on the spring island (fitness 1.00).</p>
+      </div>
+      <div class="card">
+        <h3>One genetic algorithm, five steps</h3>
+        <ol class="steps">
+          <li><div><b>Random poems (population).</b> Start with 60–100 poems made of random words or phrases. A poem is stored as a list of lines, and each line is a list of words. That list is its “genome.”</div></li>
+          <li><div><b>Score every poem (fitness).</b> A number from 0 to 1 that checks the poem’s rules: syllables, rhyme, grammar, theme, no repeats. This is the computer’s only idea of “good.”</div></li>
+          <li><div><b>Pick parents (tournament selection).</b> Choose 3 poems at random; the best of the three becomes a parent. Better poems breed more often, but weaker ones sometimes get through, which keeps variety.</div></li>
+          <li><div><b>Mix and change (crossover + mutation).</b> The child takes each line from one parent or the other, like a coin flip. Then a small random change: swap, add or remove a word.</div></li>
+          <li><div><b>Repeat (elitism).</b> The best 2 poems always survive unchanged, so the best work is never lost. Do it hundreds of times, and random word piles turn into poems.</div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3>Same engine, different rules</h3>
+      <p>All four labs above run the <b>same</b> genetic algorithm code (<code>GA</code> in <code>poetry-lab.js</code>). Each lab only changes three things: what a random poem looks like, how it’s scored, and how it mutates.</p>
+      <table class="labs">
+        <tr><th>lab</th><th>building blocks</th><th>fitness (the score)</th><th>special tricks</th></tr>
+        <tr><td>Haiku</td><td>322 words, 4 seasons</td><td>40% 5-7-5 · 30% grammar pairs · 15% season · 15% variety</td><td>the same rules as my Python project</td></tr>
+        <tr><td>Sonnet</td><td>233 words, 4 themes</td><td>25% 10 syllables · 25% rhyme · 30% makes sense · 10% theme · 10% variety</td><td><b>seeding</b>: starts from random sentence shapes · <b>rhyme-seeking mutation</b></td></tr>
+        <tr><td>Limerick</td><td>233 words, 4 themes</td><td>25% 8-8-5-5-8 · 25% rhyme · 30% makes sense · 10% theme · 10% variety</td><td>sense earns credit one step at a time · same-type word swaps</td></tr>
+        <tr><td>Random poem</td><td>phrases from my 8 poems</td><td>40% fresh rhyme · 35% flows like my lines · 10% length · 15% new</td><td>everyday rhymes earn less · rhyme-seeking mutation</td></tr>
+      </table>
+      <p class="note" style="margin-top:12px;">Words come with syllables and rhyme sounds from the <b>CMU Pronouncing Dictionary</b> (134,000 English words), looked up by <code>build_words.py</code>. I chose each word’s part of speech and theme by hand so the words make sense together.</p>
+    </div>
+
+    <div class="card">
+      <h3>The parallel part: four seasons on four CPU cores</h3>
+      <p>My main Python project puts the haiku on four separate <b>islands</b> (winter, spring, summer, autumn). Each island evolves at the same time on its own CPU core. Every few generations the islands pass their best poems around the year: winter → spring → summer → autumn → winter. I asked two questions: <i>How much faster is it with more cores?</i> And <i>does swapping poems make them better, or make every season sound the same?</i></p>
+      <div class="stats">
+        <div class="stat"><b>1.42×</b><span>faster on 2 cores than on 1 (perfect would be 2×)</span></div>
+        <div class="stat"><b>≈ 0.98</b><span>poem quality out of 1, with or without swapping</span></div>
+        <div class="stat"><b>0.90 → 0.82</b><span>how “in season” islands stay when they swap a lot</span></div>
+      </div>
+      <p><b>What I found:</b> swapping poems didn’t make them better, but heavy swapping made the seasons blend: the islands’ word lists became 10× more similar, and an autumn word ended up in a summer poem (<i>“hot sunny lazy <b>cider</b>”</i>). The islands also copied each other’s sentence shapes: three of four opened with <i>“___ into ___”</i> (<i>snowflake into song, blossom into egg, apple into song</i>).</p>
+      <div class="graphs">
+        <figure><img src="https://raw.githubusercontent.com/Ahmednoorr/haiku-ga/main/figures/speedup.png" alt="Speedup: 1.42 times faster on 2 cores"><figcaption>Speedup as I add CPU cores</figcaption></figure>
+        <figure><img src="https://raw.githubusercontent.com/Ahmednoorr/haiku-ga/main/figures/migration_size.png" alt="Swapping more poems keeps quality the same but blends the seasons"><figcaption>Swapping more poems blends the seasons</figcaption></figure>
+      </div>
+      <div class="linkrow">
+        <a class="go" href="https://github.com/Ahmednoorr/haiku-ga" target="_blank" rel="noopener">Python code on GitHub →</a>
+        <a class="go" href="https://github.com/Ahmednoorr/haiku-ga/blob/main/README.md" target="_blank" rel="noopener">full write-up →</a>
+        <a class="go" href="https://github.com/Ahmednoorr/Ahmednoorr.github.io/blob/main/poetry-lab.js" target="_blank" rel="noopener">this website’s evolution code →</a>
+      </div>
+    </div>
+</div></section>
+<section class="panel block" id="panel-scorecard" role="tabpanel"><div class="wrap">
+    <h2>The program reads my poems</h2>
+    <p class="lead">The labs score computer-made poems. Here the program runs the <b>same kinds of tests on my own eight poems</b>, using the same dictionary, and then guesses each poem’s form from its patterns alone. It never sees what I call them.</p>
+    <div class="measures">
+      <div><b>rhyme</b>how often a line’s last word rhymes (perfect or near) with one of the next 3 lines</div>
+      <div><b>fresh rhymes</b>of those rhymes, how many use at least one uncommon word</div>
+      <div><b>repetition</b>how many lines come back word-for-word (refrains, pantoum lines)</div>
+      <div><b>word variety</b>different words ÷ all words</div>
+      <div><b>uncommon words</b>longer words that are rare in everyday English</div>
+      <div><b>steady line length</b>1 = every line has the same number of syllables</div>
+    </div>
+    <div class="controls" style="margin-top:22px;"><button class="primary" id="run-tests">▶ Run the tests on my poems</button></div>
+    <div class="scorecard-grid" id="scorecard-results"></div>
+</div></section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 Ahmednoor Hassan · Bates College · built by hand, hosted on GitHub Pages</span>
+    <span><a href="https://github.com/Ahmednoorr">GitHub</a> · ahassan@bates.edu</span>
+  </div>
+</footer>
+<script src="words.js"></script>
+<script src="my-poems.js"></script>
+<script src="poetry-lab.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
