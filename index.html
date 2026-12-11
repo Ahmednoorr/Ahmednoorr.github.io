@@ -1083,12 +1083,12 @@ All because of those in power</p>
     </div>
     <p><b>What I found:</b> swapping didn’t make poems better, but heavy swapping blended the seasons. The islands’ word lists became 17× more similar, and a winter verb ended up in a spring poem (<i>“crocus among stream <b>freezes</b>”</i>). The islands even copied each other’s sentence shapes: <i>“glassy cabin <b>cools</b>”</i> on the winter island, <i>“salty hammock <b>cools</b>”</i> on the summer island.</p>
     <div class="graphs">
-      <figure><img src="haiku-ga/figures/speedup.png" alt="Speedup chart: 1.27 times faster on 2 cores"><figcaption>Speedup as I add CPU cores</figcaption></figure>
-      <figure><img src="haiku-ga/figures/migration_size.png" alt="Swapping more poems keeps quality the same but blends the seasons"><figcaption>Swapping more poems blends the seasons</figcaption></figure>
+      <figure><img src="speedup.png" alt="Speedup chart: 1.27 times faster on 2 cores"><figcaption>Speedup as I add CPU cores</figcaption></figure>
+      <figure><img src="migration_size.png" alt="Swapping more poems keeps quality the same but blends the seasons"><figcaption>Swapping more poems blends the seasons</figcaption></figure>
     </div>
     <div class="linkrow">
-      <a class="go" href="https://github.com/Ahmednoorr/Ahmednoorr.github.io/tree/main/haiku-ga">Python code on GitHub →</a>
-      <a class="go" href="https://github.com/Ahmednoorr/Ahmednoorr.github.io/blob/main/haiku-ga/README.md">full write-up →</a>
+      <a class="go" href="https://github.com/Ahmednoorr/Ahmednoorr.github.io#3-how-it-works">Python code on GitHub →</a>
+      <a class="go" href="https://github.com/Ahmednoorr/Ahmednoorr.github.io#3-how-it-works">full write-up →</a>
       <a class="go" href="https://github.com/Ahmednoorr/Ahmednoorr.github.io/blob/main/index.html">this website’s code →</a>
     </div>
   </div>
@@ -1195,21 +1195,21 @@ All because of those in power</p>
         <h3>Manager &amp; workers</h3>
         <p>One population. A <b>manager</b> does the breeding while <b>workers</b> score boards at the same time. A pure speed trick: the answer doesn’t change.</p>
         <div class="found"><b>Found:</b> with slow scoring, 4 workers ran <b>3.2× faster</b> and 8 workers <b>6.1×</b>. With instant scoring, parallel was <i>slower</i>. Amdahl’s law says the top speed is about 12×.</div>
-        <a class="go" href="https://github.com/Ahmednoorr/Ahmednoorr.github.io/blob/main/parallel-evolutionary-algorithms/01_manager_workers.ipynb" target="_blank" rel="noopener">view notebook →</a>
+        <a class="go" href="https://github.com/Ahmednoorr/Ahmednoorr.github.io/blob/main/01_manager_workers.ipynb" target="_blank" rel="noopener">view notebook →</a>
       </article>
       <article class="card">
         <div class="num">02 · notebook</div>
         <h3>Islands</h3>
         <p>Four separate populations that sometimes send their best boards to the next island in a ring. Unlike manager &amp; workers, this <b>changes the search</b>.</p>
         <div class="found"><b>Found:</b> swapping every generation dropped diversity to <b>0.08</b>; almost never swapping kept <b>0.63</b>. On a harder 16-Queens board, islands with no swapping solved <b>6 of 6</b> runs vs. 3 of 6.</div>
-        <a class="go" href="https://github.com/Ahmednoorr/Ahmednoorr.github.io/blob/main/parallel-evolutionary-algorithms/02_islands.ipynb" target="_blank" rel="noopener">view notebook →</a>
+        <a class="go" href="https://github.com/Ahmednoorr/Ahmednoorr.github.io/blob/main/02_islands.ipynb" target="_blank" rel="noopener">view notebook →</a>
       </article>
       <article class="card">
         <div class="num">03 · notebook</div>
         <h3>Cellular grid</h3>
         <p>144 boards on a 12 × 12 grid that wraps around like Pac-Man. Each board can only breed with its <b>neighbors</b>, so good solutions spread across the grid like a slow wave.</p>
         <div class="found"><b>Explored:</b> how the grid’s shape (12 × 12 vs. long and thin 30 × 4), random vs. best mates, and 4 vs. 8 neighbors change how fast solutions spread.</div>
-        <a class="go" href="https://github.com/Ahmednoorr/Ahmednoorr.github.io/blob/main/parallel-evolutionary-algorithms/03_cellular_grid.ipynb" target="_blank" rel="noopener">view notebook →</a>
+        <a class="go" href="https://github.com/Ahmednoorr/Ahmednoorr.github.io/blob/main/03_cellular_grid.ipynb" target="_blank" rel="noopener">view notebook →</a>
       </article>
     </div>
 </section>
@@ -1217,7 +1217,7 @@ All because of those in power</p>
   <div class="card">
     <h3>Key words</h3>
     <p><b>Speedup</b>: time with 1 worker ÷ time with N workers. <b>Amdahl’s law</b>: the parts of a program that can’t run in parallel limit the total speedup. <b>Diversity</b>: how different the boards are from each other (0 = all clones). <b>Migration</b>: islands sending copies of their best boards to another island.</p>
-    <a class="go" href="https://github.com/Ahmednoorr/Ahmednoorr.github.io/tree/main/parallel-evolutionary-algorithms">all notebooks on GitHub →</a>
+    <a class="go" href="https://github.com/Ahmednoorr/Ahmednoorr.github.io/blob/main/01_manager_workers.ipynb">all notebooks on GitHub →</a>
   </div>
 </section>
 </div>
